@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mods Store</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a14;--panel:#0d1424;--line:#1b2640;--blue:#3b82f6;--deep:#1d4ed8;--tx:#e8eefc;--mu:#8693b3;--red:#f0566a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font:400 15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:rgba(6,10,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:10px}
+.search{flex:1;max-width:380px;margin-inline-start:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.search:focus{border-color:var(--blue);outline:0}
+.btn{padding:8px 16px;border-radius:12px;font-weight:500;background:linear-gradient(135deg,var(--blue),var(--deep));white-space:nowrap}
+.btn.ghost{background:var(--panel);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.user{display:flex;align-items:center;gap:8px}
+.user img{width:34px;height:34px;border-radius:50%}
+.user small{display:block;color:var(--blue);font-size:12px;line-height:1.2}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 14px;scrollbar-width:thin}
+.chip{flex:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mu);background:var(--panel)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding-bottom:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cov{aspect-ratio:1;background:#0a1226 center/cover;position:relative;display:flex;align-items:flex-end}
+.cov.none{background-image:radial-gradient(circle at 30% 20%,#1d4ed8,#0a1226 70%)}
+.cov.none::before{content:"M";position:absolute;inset:0;display:grid;place-items:center;font-size:90px;font-weight:700;color:#ffffff22}
+.cov h3{position:relative;width:100%;padding:36px 12px 10px;font-size:16px;line-height:1.35;background:linear-gradient(transparent,rgba(4,7,14,.92))}
+.tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(6,10,20,.8);border-radius:8px;padding:2px 9px;font-size:12px}
+.bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bd p{color:var(--mu);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.st{display:flex;gap:6px;align-items:center}
+.st button,.st span{padding:2px 9px;border-radius:8px;background:#121b32;font-size:13px}
+.st button.on{background:#1d3a78;outline:1px solid var(--blue)}
+.st span{margin-inline-start:auto;color:var(--mu)}
+.dl{width:100%;padding:9px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--deep));font-weight:700}
+.au{display:flex;align-items:center;gap:8px;font-size:13px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.au img{width:24px;height:24px;border-radius:50%}
+.rk{color:var(--blue);font-size:11px;border:1px solid #23407f;border-radius:6px;padding:0 6px}
+.del{margin-inline-start:auto;color:var(--red);font-size:12px}
+.pg{display:flex;justify-content:center;gap:6px;padding:18px 0 40px}
+.pg button{min-width:36px;padding:6px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.pg button.on{background:var(--blue);border-color:var(--blue)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:70px 0}
+dialog{margin:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--tx);padding:22px;width:min(460px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(2,4,10,.75)}
+dialog h2{font-size:19px;margin-bottom:12px}
+label{display:block;margin:10px 0 4px;color:var(--mu);font-size:13px}
+.f{width:100%;background:#0a1122;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.f:focus{border-color:var(--blue);outline:0}
+.row{display:flex;gap:10px;margin-top:16px}.row>*{flex:1}
+.err{color:var(--red);font-size:13px;margin-top:8px;min-height:1em}
+.u{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.u img{width:30px;height:30px;border-radius:50%}.u div{flex:1;min-width:0}.u small{color:var(--mu)}
+.u select{background:#0a1122;border:1px solid var(--line);border-radius:8px;padding:4px}
+#toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#13204a;border:1px solid var(--blue);padding:8px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.cov h3{font-size:14px}.brand span{display:none}.user div{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.png" alt=""><span>Mods Store</span></a>
+  <input id="q" class="search" type="search" placeholder="ابحث عن سكربت أو ملف...">
+  <div id="auth"></div>
+</div></header>
+<main class="wrap">
+  <nav class="chips" id="chips"></nav>
+  <section class="grid" id="grid"></section>
+  <div class="pg" id="pg"></div>
+</main>
+
+<dialog id="dLogin"><h2>سجّل دخول أولاً</h2><p style="color:var(--mu)">التحميل والتفاعل متاحين بعد تسجيل الدخول بحساب ديسكورد.</p>
+  <div class="row"><button class="btn ghost" onclick="dLogin.close()">إلغاء</button><a class="btn" href="/auth/login" style="text-align:center">الدخول بديسكورد</a></div></dialog>
+
+<dialog id="dUp"><h2>نشر جديد</h2>
+  <form id="fUp">
+    <label>العنوان</label><input class="f" name="title" maxlength="80" required>
+    <label>القسم</label><select class="f" name="cat" id="selCat"></select>
+    <label>الوصف</label><textarea class="f" name="desc" rows="3" maxlength="400"></textarea>
+    <label>صورة الغلاف (اختياري، مربعة أفضل)</label><input class="f" type="file" name="cover" accept="image/*">
+    <label>ملف صغير (حتى 20 ميجا)</label><input class="f" type="file" name="file">
+    <label>أو رابط مباشر للملفات الكبيرة (باك أب مثلاً)</label><input class="f" name="link" type="url" placeholder="https://...">
+    <div class="err" id="upErr"></div>
+    <div class="row"><button type="button" class="btn ghost" onclick="dUp.close()">إلغاء</button><button class="btn" id="upBtn">نشر</button></div>
+  </form></dialog>
+
+<dialog id="dAdm"><h2>الرتب</h2><p style="color:var(--mu);font-size:13px">يظهر هنا كل من سجّل دخول للموقع.</p><div id="users"></div>
+  <div class="row"><button class="btn ghost" onclick="dAdm.close()">إغلاق</button></div></dialog>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let M,cat='',page=1,q='',t;
+const api=(u,o)=>fetch(u,o).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'صار خطأ');return j});
+const toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(t);t=setTimeout(()=>$('toast').classList.remove('show'),2500)};
+const need=()=>{if(!M.me){dLogin.showModal();return false}return true};
+
+async function init(){
+  M=await api('/api/meta');
+  $('chips').innerHTML=['الكل',...M.cats].map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${i?esc(c):''}">${esc(c)}</button>`).join('');
+  $('selCat').innerHTML=M.cats.map(c=>`<option>${esc(c)}</option>`).join('');
+  const m=M.me;
+  $('auth').innerHTML=!m?`<a class="btn" href="/auth/login">دخول بديسكورد</a>`:
+   `<div class="user">${m.canUpload?'<button class="btn" id="bUp">+ نشر</button>':''}${['owner','assistant'].includes(m.role)?'<button class="btn ghost" id="bAdm">الرتب</button>':''}
+    <img src="${esc(m.avatar)}" alt=""><div>${esc(m.name)}<small>${esc(m.rank)}</small></div><a class="btn ghost" href="/auth/logout">خروج</a></div>`;
+  if($('bUp'))$('bUp').onclick=()=>{$('upErr').textContent='';dUp.showModal()};
+  if($('bAdm'))$('bAdm').onclick=openAdm;
+  if(location.search.includes('login=1')){history.replaceState(0,'','/');dLogin.showModal()}
+  load();
+}
+async function load(){
+  const d=await api(`/api/posts?page=${page}&cat=${encodeURIComponent(cat)}&q=${encodeURIComponent(q)}`);
+  $('grid').innerHTML=d.items.map(card).join('')||`<div class="empty">ما فيه شي هنا لحد الآن.</div>`;
+  $('pg').innerHTML=d.pages>1?Array.from({length:d.pages},(_,i)=>`<button class="${i+1==page?'on':''}" data-p="${i+1}">${i+1}</button>`).join(''):'';
+}
+const card=p=>`<article class="card" data-id="${p.id}">
+ <div class="cov${p.cover?'':' none'}" ${p.cover?`style="background-image:url('${esc(p.cover)}')"`:''}><span class="tag">${esc(p.cat)}</span><h3>${esc(p.title)}</h3></div>
+ <div class="bd"><p>${esc(p.desc)}</p>
+  <div class="st"><button data-r="like" class="${p.mine=='like'?'on':''}" aria-label="إعجاب">👍 ${p.likes}</button><button data-r="dislike" class="${p.mine=='dislike'?'on':''}" aria-label="عدم إعجاب">👎 ${p.dislikes}</button><button data-r="love" class="${p.mine=='love'?'on':''}" aria-label="حب">❤️ ${p.loves}</button><span title="التحميلات">⬇ ${p.downloads}</span></div>
+  <button class="dl" data-dl>${p.big?'تحميل (رابط مباشر)':'تحميل الملف'}</button>
+  <div class="au"><img src="${esc(p.author.avatar)}" alt=""><b>${esc(p.author.name)}</b><span class="rk">${esc(p.author.role)}</span>${M.me&&M.me.role=='owner'?'<button class="del" data-del>حذف</button>':''}</div>
+ </div></article>`;
+
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;page=1;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));load()};
+$('pg').onclick=e=>{const b=e.target.closest('[data-p]');if(b){page=+b.dataset.p;load();scrollTo({top:0})}};
+$('q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{q=e.target.value.trim();page=1;load()},300)};
+$('grid').onclick=async e=>{
+  const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;
+  try{
+    if(e.target.closest('[data-dl]')){if(need())location.href='/download/'+id}
+    else if(e.target.closest('[data-r]')){if(!need())return;const p=await api(`/api/posts/${id}/react`,{method:'POST',body:JSON.stringify({type:e.target.closest('[data-r]').dataset.r})});c.outerHTML=card(p)}
+    else if(e.target.closest('[data-del]')&&confirm('حذف هذا المنشور نهائياً؟')){await api('/api/posts/'+id,{method:'DELETE'});toast('تم الحذف');load()}
+  }catch(er){toast(er.message)}
+};
+$('fUp').onsubmit=async e=>{e.preventDefault();$('upBtn').disabled=true;$('upErr').textContent='';
+  try{await api('/api/posts',{method:'POST',body:new FormData(e.target)});e.target.reset();dUp.close();toast('تم النشر');page=1;load()}
+  catch(er){$('upErr').textContent=er.message}$('upBtn').disabled=false};
+async function openAdm(){
+  const us=await api('/api/users');const opts=Object.entries(M.ranks).filter(([k])=>k!='owner'&&(M.me.role=='owner'||k!='assistant'));
+  $('users').innerHTML=us.map(u=>`<div class="u"><img src="${esc(u.avatar)}" alt=""><div>${esc(u.name)}<br><small>${esc(u.username)}</small></div>
+   ${u.role=='owner'||(M.me.role=='assistant'&&u.role=='assistant')?`<span class="rk">${esc(M.ranks[u.role])}</span>`:`<select data-u="${u.id}">${opts.map(([k,v])=>`<option value="${k}"${k==u.role?' selected':''}>${v}</option>`).join('')}</select>`}</div>`).join('');
+  dAdm.showModal()}
+$('users').onchange=async e=>{try{await api(`/api/users/${e.target.dataset.u}/role`,{method:'POST',body:JSON.stringify({role:e.target.value})});toast('تم تحديث الرتبة')}catch(er){toast(er.message)}};
+init();
+</script>
+</body>
+</html>
