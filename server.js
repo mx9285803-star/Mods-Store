@@ -19,10 +19,9 @@ async function refresh(id){if(!BOT)return;try{upsert(await dj('/users/'+id,{head
 // تحديث تلقائي لحسابات المطورين والمالك (الاسم + الصورة) كل 10 دقائق
 setInterval(async()=>{for(const id of [db.ownerId,...db.devs].filter(Boolean)){await refresh(id);await new Promise(r=>setTimeout(r,500))}},10*60*1000);
 
-const HDR={'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin'};
 const cookies=r=>Object.fromEntries((r.headers.cookie||'').split(';').map(c=>c.trim().split('=')).filter(c=>c[0]));
-const send=(res,code,body,h={})=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8',...HDR,...h});res.end(typeof body==='string'?body:JSON.stringify(body))};
-const redirect=(res,to,c=[])=>{res.writeHead(302,{Location:to,'Set-Cookie':c,'Cache-Control':'no-store',...HDR});res.end()};
+const send=(res,code,body,h={})=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8',...h});res.end(typeof body==='string'?body:JSON.stringify(body))};
+const redirect=(res,to,c=[])=>{res.writeHead(302,{Location:to,'Set-Cookie':c});res.end()};
 const me=r=>{const s=db.sessions[cookies(r).sid];return s&&db.users[s.uid]};
 const body=r=>new Promise(ok=>{let d='';r.on('data',c=>{d+=c;if(d.length>1e5)r.destroy()});r.on('end',()=>{try{ok(JSON.parse(d||'{}'))}catch{ok({})}})});
 const okUrl=s=>/^(https?:\/\/|images\/)/i.test(s||'');
@@ -67,6 +66,6 @@ http.createServer(async(req,res)=>{
  // ملفات الموقع
  let f=p==='/'?'index.html':decodeURIComponent(p).replace(/^\/+/,'');
  if(!/^(index\.html|favicon\.png|(css|js|images)\/[^/]+)$/.test(f))return send(res,404,'Not found');
- fs.readFile(path.join(__dirname,f),(e,d)=>{if(e)return send(res,404,'Not found');res.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream',...HDR});res.end(d)});
+ fs.readFile(path.join(__dirname,f),(e,d)=>{if(e)return send(res,404,'Not found');res.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'});res.end(d)});
  }catch(e){console.error(e.message);send(res,500,{error:'server error'})}
 }).listen(PORT,()=>console.log('Mods Store → '+BASE_URL));
